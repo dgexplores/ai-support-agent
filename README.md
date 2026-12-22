@@ -10,7 +10,7 @@ A customer asks to return an item 35 days after delivery. The right response dep
 
 **How the decision works.** A [LangChain tool and LangGraph workflow](interviewer-demo/graph.js) read three fictional orders reduced to status and tier. A conditional edge chooses manual review or the [30-day standard](knowledge-base/01-returns-policy-current.md) / [45-day TrailPlus](knowledge-base/09-trailplus-membership.md) rule. The result is a window check, with final-sale and condition checks still required. It creates no return or refund.
 
-The browser workflow runs without a model key. The FastAPI assistant below uses its existing retrieval and provider implementation. To rebuild the browser bundle, run `npm ci` and `npx esbuild main.js --bundle --platform=browser --outfile=app.js` inside `interviewer-demo`.
+The browser workflow runs without a model key. The FastAPI assistant below uses its existing retrieval and provider implementation. To rebuild the browser bundle, run `npm ci`, `npm test` and `npx esbuild main.js --bundle --platform=browser --outfile=app.js` inside `interviewer-demo`.
 
 [![Aster & Row sample workflow](interviewer-demo/preview.png)](https://dgexplores.github.io/ai-support-agent/demo.mp4)
 

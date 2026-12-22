@@ -1,7 +1,7 @@
 import {tool} from '@langchain/core/tools';
 import {Annotation, StateGraph, START, END} from '@langchain/langgraph';
 import {z} from 'zod';
-import orders from './safe-orders.json';
+import orders from './safe-orders.json' with { type: 'json' };
 
 const lookup = tool(async ({id}) => orders[id] ?? null, {
   name:'lookup_demo_order',

@@ -1,5 +1,22 @@
 # Aster & Row — AI Support Agent
 
+## Is this return still eligible?
+
+[**Try the interactive demo**](https://dgexplores.github.io/ai-support-agent/) · [**Watch the captioned walkthrough**](https://dgexplores.github.io/ai-support-agent/demo.mp4) · [Demo source](interviewer-demo/)
+
+A customer asks to return an item 35 days after delivery. The right response depends on membership at purchase and item condition.
+
+**Try it.** Check ORD-1006 and ORD-1009 on day 35. The standard window has closed, while the TrailPlus window is still open. Select **Needs inspection** to route the case to manual review.
+
+**How the decision works.** A [LangChain tool and LangGraph workflow](interviewer-demo/graph.js) read three fictional orders reduced to status and tier. A conditional edge chooses manual review or the [30-day standard](knowledge-base/01-returns-policy-current.md) / [45-day TrailPlus](knowledge-base/09-trailplus-membership.md) rule. The result is a window check, with final-sale and condition checks still required. It creates no return or refund.
+
+The browser workflow runs without a model key. The FastAPI assistant below uses its existing retrieval and provider implementation. To rebuild the browser bundle, run `npm ci` and `npx esbuild main.js --bundle --platform=browser --outfile=app.js` inside `interviewer-demo`.
+
+[![Aster & Row sample workflow](interviewer-demo/preview.png)](https://dgexplores.github.io/ai-support-agent/demo.mp4)
+
+---
+
+
 A reliable RAG-based customer support agent for Aster & Row, an ecommerce company selling bags, drinkware, and travel accessories. Built to handle real-world data quality issues: conflicting policies, prompt injection attempts, stale order data, and privacy-sensitive information.
 
 **Repository:** [github.com/dgexplores/ai-support-agent](https://github.com/dgexplores/ai-support-agent)

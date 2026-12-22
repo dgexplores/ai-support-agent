@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aster & Row · Interactive demo</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body style="--brand:#743c28">
+<header><strong>Aster & Row</strong><nav><a href="demo.mp4">Watch demo</a><a href="https://github.com/dgexplores/ai-support-agent">Source ↗</a></nav></header>
+<main>
+<small>Customer support / Interactive example</small>
+<h1>Is this return still eligible?</h1>
+<p>A shopper contacts support 35 days after delivery. Check the order before promising a return.</p>
+<section>
+<article><h2>Order details</h2><label>Fictional order<select id="order"><option>ORD-1006</option><option>ORD-1009</option><option>ORD-1007</option></select></label>
+<label>Days since delivery<input id="days" type="number" min="0" max="3650" value="35"></label>
+<label>Item condition<select id="condition"><option>Unused with tags</option><option>Needs inspection</option></select></label>
+<button id="go">Check return window</button><p>LangChain order tool · LangGraph routing · Fictional orders only.</p></article>
+<aside aria-live="polite">
+<small>Support decision</small>
+<h2 id="result">Awaiting order</h2>
+<p id="why">Check a delivered order against the policy that applies to its membership tier.</p>
+<p id="next">Compare the first two orders using the same delivery date.</p>
+</aside>
+</section>
+</main>
+</body></html>

@@ -1,5 +1,9 @@
 # Aster & Row — AI Support Agent
 
+[**Watch a support case and retrieval test · 47 seconds**](https://dgexplores.github.io/ai-support-agent/demo.mp4) · [Try the workflow](https://dgexplores.github.io/ai-support-agent/)
+
+A shopper requests a return on day 35. Watch support check two membership tiers and refer an uncertain case for inspection. Then see what happens to retrieval scores when the correct policy is removed from a saved evaluation.
+
 
 ## Can support find the right policy?
 

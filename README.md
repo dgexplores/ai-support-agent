@@ -1,5 +1,21 @@
 # Aster & Row — AI Support Agent
 
+
+## Can support find the right policy?
+
+[Inspect retrieval results](https://dgexplores.github.io/ai-support-agent/#quality) for five synthetic questions. Select a question, then remove its reference policy to simulate a miss. Restoring the policy shows the measured scores again.
+
+The Python evaluation indexes the knowledge base in an isolated Chroma directory. For each question it takes up to three passages, deduplicates their document IDs and compares them against one labeled policy with RAGAS. The saved run found all five targets. Mean document recall was 100% and precision was 50%. Other relevant documents may be unlabeled. This small regression set measures retrieval only. It cannot establish answer correctness.
+
+Run from the repository root with Python 3.12 in a clean environment. The first run downloads the embedding model.
+
+```sh
+python -m pip install -r requirements.txt -r evaluation/requirements.txt
+python -m evaluation.check_quality
+python -m evaluation.quality
+```
+
+LangSmith RunTree records each synthetic question, retrieved source names and scores. The public demo reads the saved quality.json file. For hosted traces, configure LANGSMITH_API_KEY privately and set PUBLISH_POLICY_TRACES=1 before running the evaluator. The check mocks remote writes. Never put credentials in the browser bundle.
 ## Is this return still eligible?
 
 [**Try the interactive demo**](https://dgexplores.github.io/ai-support-agent/) · [**Watch the captioned walkthrough**](https://dgexplores.github.io/ai-support-agent/demo.mp4) · [Demo source](interviewer-demo/)

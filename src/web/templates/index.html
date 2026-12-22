@@ -246,6 +246,7 @@
             align-items: center;
             gap: 6px;
         }
+        .suggestion:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #fbbf24; outline-offset: 3px; }
         .suggestion:hover {
             border-color: var(--accent);
             color: var(--text-primary);
@@ -296,7 +297,7 @@
     </style>
 </head>
 <body>
-<p role="note" style="text-align:center;padding:12px">Fictional store demonstration. Please use sample orders only; do not enter personal data. Limited to 40 requests per UTC day.</p>
+<p role="note" style="text-align:center;padding:12px">Fictional store demonstration. Please use sample orders only; do not enter personal data. Orders are a frozen fictional snapshot dated 15 August 2026. Limited to 40 requests per UTC day.</p>
     <div class="header">
         <div class="header-left">
             <span class="logo">🎒</span>
@@ -307,26 +308,26 @@
         </div>
         <div class="header-right">
             <div class="status-dot"></div>
-            <span class="status-text">Online</span>
-            <button onclick="newSession()">✦ New Chat</button>
+            <span class="status-text" id="sessionStatus">Connecting…</span>
+            <button type="button" id="newChatBtn" onclick="newSession()">✦ New Chat</button>
         </div>
     </div>
 
-    <div class="chat-container" id="chatContainer">
+    <div class="chat-container" id="chatContainer" role="log" aria-label="Support conversation" aria-live="polite">
         <div class="welcome" id="welcome">
             <div class="icon">🎒</div>
             <h2>How can I help you today?</h2>
             <p>I'm Aster & Row's AI assistant. I can help with orders, returns, shipping, warranties, and product information.</p>
             <div class="suggestions">
-                <div class="suggestion" onclick="quickAsk('How long do I have to return an unused backpack?')">📦 Return policy</div>
-                <div class="suggestion" onclick="quickAsk('Where is order ORD-1007?')">🔍 Track order</div>
-                <div class="suggestion" onclick="quickAsk('Do you ship internationally?')">🌍 Shipping info</div>
-                <div class="suggestion" onclick="quickAsk('What is the warranty on bags?')">🛡️ Warranty</div>
+                <button type="button" class="suggestion" onclick="quickAsk('How long do I have to return an unused backpack?')">📦 Return policy</button>
+                <button type="button" class="suggestion" onclick="quickAsk('Where is order ORD-1007?')">🔍 Track order</button>
+                <button type="button" class="suggestion" onclick="quickAsk('Do you ship internationally?')">🌍 Shipping info</button>
+                <button type="button" class="suggestion" onclick="quickAsk('What is the warranty on bags?')">🛡️ Warranty</button>
             </div>
         </div>
     </div>
 
-    <div class="typing" id="typing">
+    <div class="typing" id="typing" role="status" aria-live="polite">
         <div class="dots">
             <div class="dot"></div><div class="dot"></div><div class="dot"></div>
         </div>
@@ -335,34 +336,59 @@
 
     <div class="input-area">
         <div class="input-wrapper">
-            <input type="text" id="messageInput" placeholder="Ask about orders, returns, shipping..."
-                   onkeypress="if(event.key==='Enter')sendMessage()" autofocus>
-            <button id="sendBtn" onclick="sendMessage()">Send</button>
+            <input type="text" id="messageInput" aria-label="Ask a support question" maxlength="1500" placeholder="Ask about orders, returns, shipping..."
+                   onkeydown="if(event.key==='Enter' && !event.isComposing) { event.preventDefault(); sendMessage(); }" autofocus>
+            <button type="button" id="sendBtn" onclick="sendMessage()">Send</button>
         </div>
+        <p id="connectionError" role="alert" style="color: #fca5a5; font-size: 13px; text-align: center; min-height: 1.2em;"></p>
     </div>
 
     <script>
         let sessionId = null;
+        let busy = false;
+        const errorDisplay = document.getElementById("connectionError");
+
+        function setBusy(value) {
+            busy = value;
+            document.getElementById("sendBtn").disabled = value;
+            document.getElementById("newChatBtn").disabled = value;
+            document.getElementById("messageInput").readOnly = value;
+            document.querySelectorAll(".suggestion").forEach(button => button.disabled = value);
+        }
 
         async function newSession() {
-            const res = await fetch('/api/session/new', { method: 'POST' });
-            const data = await res.json();
-            sessionId = data.session_id;
+            if (busy) return;
+            setBusy(true);
+            errorDisplay.textContent = '';
+            try {
+                const res = await fetch('/api/session/new', { method: 'POST' });
+                const data = await res.json();
+                if (!res.ok || !data.session_id) throw new Error('Could not open a demo session. Try New Chat again.');
+                sessionId = data.session_id;
             document.getElementById('chatContainer').innerHTML = `
                 <div class="welcome" id="welcome">
                     <div class="icon">🎒</div>
                     <h2>How can I help you today?</h2>
                     <p>I'm Aster & Row's AI assistant. I can help with orders, returns, shipping, warranties, and product information.</p>
                     <div class="suggestions">
-                        <div class="suggestion" onclick="quickAsk('How long do I have to return an unused backpack?')">📦 Return policy</div>
-                        <div class="suggestion" onclick="quickAsk('Where is order ORD-1007?')">🔍 Track order</div>
-                        <div class="suggestion" onclick="quickAsk('Do you ship internationally?')">🌍 Shipping info</div>
-                        <div class="suggestion" onclick="quickAsk('What is the warranty on bags?')">🛡️ Warranty</div>
+                        <button type="button" class="suggestion" onclick="quickAsk('How long do I have to return an unused backpack?')">📦 Return policy</button>
+                        <button type="button" class="suggestion" onclick="quickAsk('Where is order ORD-1007?')">🔍 Track order</button>
+                        <button type="button" class="suggestion" onclick="quickAsk('Do you ship internationally?')">🌍 Shipping info</button>
+                        <button type="button" class="suggestion" onclick="quickAsk('What is the warranty on bags?')">🛡️ Warranty</button>
                     </div>
                 </div>`;
+                document.getElementById('sessionStatus').textContent = 'Demo ready';
+            } catch (err) {
+                document.getElementById('sessionStatus').textContent = sessionId ? 'Demo ready' : 'Not connected';
+                errorDisplay.textContent = 'Could not open a new session. Try New Chat again.';
+            } finally {
+                setBusy(false);
+                document.getElementById('messageInput').focus();
+            }
         }
 
         function quickAsk(question) {
+            if (busy) return;
             document.getElementById('messageInput').value = question;
             sendMessage();
         }
@@ -381,16 +407,19 @@
         async function sendMessage() {
             const input = document.getElementById('messageInput');
             const message = input.value.trim();
-            if (!message) return;
+            if (!message || busy) return;
+            if (!sessionId) { errorDisplay.textContent = "Please open a New Chat before sending."; return; }
+            setBusy(true);
+            errorDisplay.textContent = "";
 
             const welcome = document.getElementById('welcome');
             if (welcome) welcome.remove();
 
             input.value = '';
-            addMessage('user', message);
+            const pendingMessage = addMessage('user', message);
 
             document.getElementById('typing').classList.add('active');
-            document.getElementById('sendBtn').disabled = true;
+
 
             try {
                 const res = await fetch('/api/chat', {
@@ -410,12 +439,14 @@
 
                 addMessage('assistant', data.response, data.sources, data.handoff);
             } catch (err) {
-                addMessage('assistant', err.message || 'The demo is temporarily unavailable. Please try later.');
+                pendingMessage.remove();
+                input.value = message;
+                errorDisplay.textContent = err.message || 'The demo is temporarily unavailable. Please try later.';
+            } finally {
+                document.getElementById('typing').classList.remove('active');
+                setBusy(false);
+                input.focus();
             }
-
-            document.getElementById('typing').classList.remove('active');
-            document.getElementById('sendBtn').disabled = false;
-            input.focus();
         }
 
         function addMessage(role, content, sources = [], handoff = false) {
@@ -439,6 +470,7 @@
             div.innerHTML = html;
             container.appendChild(div);
             container.scrollTop = container.scrollHeight;
+            return div;
         }
 
         function addToolCall(toolName) {
@@ -460,3 +492,4 @@
     </script>
 </body>
 </html>
+

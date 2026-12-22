@@ -7,3 +7,7 @@ rich==15.0.0
 pydantic==2.14.1
 jinja2==3.1.6
 markdown==3.11.2
+
+
+# Chroma 1.5.9 calls Tokenizer.enable_truncation; keep the last verified compatible API.
+tokenizers==0.23.3

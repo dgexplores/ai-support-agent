@@ -1,0 +1,57 @@
+[
+  {
+    "query": "How long to return an item?",
+    "reference": "01-returns-policy-current.md",
+    "sources": [
+      "01-returns-policy-current.md",
+      "04-damaged-or-wrong-items.md"
+    ],
+    "trace": "01a29feb-4dda-7a0e-9bbb-039b76196065",
+    "recall": 1.0,
+    "precision": 0.5
+  },
+  {
+    "query": "What is the TrailPlus membership return window?",
+    "reference": "09-trailplus-membership.md",
+    "sources": [
+      "09-trailplus-membership.md",
+      "01-returns-policy-current.md"
+    ],
+    "trace": "01a29feb-4e0e-7f02-8947-a149bcc754d0",
+    "recall": 1.0,
+    "precision": 0.5
+  },
+  {
+    "query": "Do you ship internationally?",
+    "reference": "06-international-shipping.md",
+    "sources": [
+      "06-international-shipping.md",
+      "05-domestic-shipping.md"
+    ],
+    "trace": "01a29feb-4e39-7df2-b530-22e2b0c0fd99",
+    "recall": 1.0,
+    "precision": 0.5
+  },
+  {
+    "query": "How does the warranty work?",
+    "reference": "07-warranty.md",
+    "sources": [
+      "07-warranty.md",
+      "04-damaged-or-wrong-items.md"
+    ],
+    "trace": "01a29feb-4e64-7548-995b-a94684c33e06",
+    "recall": 1.0,
+    "precision": 0.5
+  },
+  {
+    "query": "Can I change or cancel an order?",
+    "reference": "08-order-changes-and-cancellations.md",
+    "sources": [
+      "08-order-changes-and-cancellations.md",
+      "01-returns-policy-current.md"
+    ],
+    "trace": "01a29feb-4e91-78dc-af4d-04ec3c909a5e",
+    "recall": 1.0,
+    "precision": 0.5
+  }
+]

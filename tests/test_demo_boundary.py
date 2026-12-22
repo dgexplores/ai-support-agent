@@ -52,3 +52,13 @@ def test_homepage_uses_current_template_contract():
         result = client.get('/')
         assert result.status_code == 200
         assert 'Fictional store demonstration' in result.text
+
+
+def test_homepage_has_accessible_sample_controls_and_snapshot():
+    with TestClient(web.app) as client:
+        response = client.get("/")
+        assert response.status_code == 200
+        assert 'Orders are a frozen fictional snapshot dated 15 August 2026' in response.text
+        assert '<button type="button" class="suggestion"' in response.text
+        assert 'aria-label="Ask a support question"' in response.text
+        assert 'id="connectionError" role="alert"' in response.text
